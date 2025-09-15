@@ -13,6 +13,7 @@ async function downloadDocx(url) {
         "--disable-dev-shm-usage",
       ],
     });
+    const origin = new URL(url).origin;
 
     const page = await browser.newPage();
     await page.setUserAgent(
@@ -20,7 +21,7 @@ async function downloadDocx(url) {
     );
 
     console.log("Navigating to page...");
-    await page.goto("https://parlinfo.aph.gov.au/", {
+    await page.goto(origin, {
       waitUntil: "domcontentloaded",
       timeout: 60000,
     });

@@ -32,9 +32,10 @@ app.get("/pdf", async (req, res) => {
     await page.setUserAgent(
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36"
     );
+    const origin = new URL(url).origin;
 
     console.log("Navigating to homepage...");
-    await page.goto("https://parlinfo.aph.gov.au/", {
+    await page.goto(origin, {
       waitUntil: "domcontentloaded",
       timeout: 60000,
     });
